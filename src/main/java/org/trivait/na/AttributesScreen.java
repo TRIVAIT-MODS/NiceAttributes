@@ -5,13 +5,17 @@ import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.entity.attribute.EntityAttributes;
+import net.minecraft.text.Style;
 import net.minecraft.text.Text;
 
 import java.util.List;
 
 public class AttributesScreen extends Screen {
+    public static boolean isOnlyPlayer = true;
+
     private AttributeListWidget list;
     private ButtonWidget closeButton;
+    private ButtonWidget toggleModeButton;
 
     public AttributesScreen() {
         super(Text.literal("Test Records"));
@@ -55,6 +59,11 @@ public class AttributesScreen extends Screen {
 
         closeButton = ButtonWidget.builder(Text.translatable("gui.done"), (b) -> close()).dimensions(width/2-100, height-30, 200, 20).build();
         addDrawableChild(closeButton);
+        toggleModeButton = ButtonWidget.builder((Text.translatable("na.gui.mode").append(isOnlyPlayer ? Text.translatable("na.gui.onlyYou").setStyle(Style.EMPTY.withItalic(true)) : Text.translatable("na.gui.allPlayers").setStyle(Style.EMPTY.withItalic(true)))), (b) -> {
+            isOnlyPlayer = !isOnlyPlayer;
+            updateBtn();
+        }).dimensions(5, 5, 120, 20).build();
+        addDrawableChild(toggleModeButton);
     }
 
     @Override
@@ -74,5 +83,9 @@ public class AttributesScreen extends Screen {
     @Override
     protected void renderDarkening(DrawContext context, int x, int y, int width, int height) {
         context.fill(0, 40, width, height-40, 0x30000000);
+    }
+
+    private void updateBtn() {
+        toggleModeButton.setMessage((Text.translatable("na.gui.mode").append(isOnlyPlayer ? Text.translatable("na.gui.onlyYou").setStyle(Style.EMPTY.withItalic(true)) : Text.translatable("na.gui.allPlayers").setStyle(Style.EMPTY.withItalic(true)))));
     }
 }

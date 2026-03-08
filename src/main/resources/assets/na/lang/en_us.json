@@ -29,5 +29,8 @@
   "attribute.desc.player.sweeping_damage_ratio": "Changes the sweeping attack damage ratio (when hitting multiple mobs)",
 
   "na.key": "Open Attributes Screen",
-  "na.category": "Nice Attributes"
+  "na.category": "Nice Attributes",
+  "na.gui.mode": "Mode: ",
+  "na.gui.onlyYou": "Only You",
+  "na.gui.allPlayers": "All players"
 }

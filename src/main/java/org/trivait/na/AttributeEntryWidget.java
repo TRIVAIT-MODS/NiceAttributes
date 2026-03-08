@@ -8,6 +8,7 @@ import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
+import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.registry.entry.RegistryEntry;
 import net.minecraft.text.Style;
 import net.minecraft.text.Text;
@@ -149,8 +150,13 @@ public class AttributeEntryWidget extends ClickableWidget {
     private void writeCommand(Attribute attribute, double value) {
         MinecraftClient mc = MinecraftClient.getInstance();
 
-        //TODO: СДЕЛАТЬ РЕЖИМЫ (все игроки/только я)
-        mc.getNetworkHandler().sendChatCommand("attribute @p " + attribute.getCommandName() + " base set " + value);
+        if (AttributesScreen.isOnlyPlayer) {
+            mc.getNetworkHandler().sendChatCommand("attribute @p " + attribute.getCommandName() + " base set " + value);
+        } else {
+            for (PlayerEntity p : mc.world.getPlayers()) {
+                mc.getNetworkHandler().sendChatCommand("attribute " + p.getName().getString() + " " + attribute.getCommandName() + " base set " + value);
+            }
+        }
     }
 
     private double getAttributeValue(RegistryEntry<EntityAttribute> attribute) {
