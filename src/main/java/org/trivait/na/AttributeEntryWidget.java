@@ -1,11 +1,14 @@
 package org.trivait.na;
 
 import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ButtonWidget;
 import net.minecraft.client.gui.widget.ClickableWidget;
 import net.minecraft.client.gui.widget.TextFieldWidget;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.entity.attribute.EntityAttribute;
 import net.minecraft.entity.attribute.EntityAttributeInstance;
 import net.minecraft.entity.player.PlayerEntity;
@@ -99,18 +102,18 @@ public class AttributeEntryWidget extends ClickableWidget {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
-        if (textFieldWidget.mouseClicked(mouseX, mouseY, button)) {
+    public boolean mouseClicked(Click click, boolean doubled) {
+        if (textFieldWidget.mouseClicked(click, doubled)) {
             textFieldWidget.setFocused(true);
             return true;
         } else {
             textFieldWidget.setFocused(false);
         }
 
-        if (this.reload.mouseClicked(mouseX, mouseY, button)) {
+        if (this.reload.mouseClicked(click, doubled)) {
             return true;
         }
-        if (this.save.mouseClicked(mouseX, mouseY, button)) {
+        if (this.save.mouseClicked(click, doubled)) {
             return true;
         }
 
@@ -118,17 +121,17 @@ public class AttributeEntryWidget extends ClickableWidget {
     }
 
     @Override
-    public boolean mouseReleased(double mouseX, double mouseY, int button) {
-        this.textFieldWidget.mouseReleased(mouseX, mouseY, button);
-        this.save.mouseReleased(mouseX, mouseY, button);
-        return this.reload.mouseReleased(mouseX, mouseY, button);
+    public boolean mouseReleased(Click click) {
+        this.textFieldWidget.mouseReleased(click);
+        this.save.mouseReleased(click);
+        return this.reload.mouseReleased(click);
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
         if (textFieldWidget.isFocused()) {
             this.attribute.setChanged(true);
-            return textFieldWidget.keyPressed(keyCode, scanCode, modifiers);
+            return textFieldWidget.keyPressed(input);
         }
         return false;
     }
@@ -139,9 +142,9 @@ public class AttributeEntryWidget extends ClickableWidget {
     }
 
     @Override
-    public boolean charTyped(char chr, int modifiers) {
-        if (Character.isDigit(chr) || chr == 46 || chr == 45) {
-            return textFieldWidget.charTyped(chr, modifiers);
+    public boolean charTyped(CharInput input) {
+        if (Character.isDigit(input.codepoint()) || input.codepoint() == 46 || input.codepoint() == 45) {
+            return textFieldWidget.charTyped(input);
         }
 
         return false;

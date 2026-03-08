@@ -1,8 +1,11 @@
 package org.trivait.na;
 
+import net.minecraft.client.gui.Click;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.narration.NarrationMessageBuilder;
 import net.minecraft.client.gui.widget.ClickableWidget;
+import net.minecraft.client.input.CharInput;
+import net.minecraft.client.input.KeyInput;
 import net.minecraft.text.Text;
 
 import java.util.ArrayList;
@@ -31,17 +34,17 @@ public class AttributeListWidget extends ClickableWidget {
     }
 
     @Override
-    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+    public boolean keyPressed(KeyInput input) {
         for (AttributeEntryWidget entry : entries) {
-            if (entry.keyPressed(keyCode, scanCode, modifiers)) return true;
+            if (entry.keyPressed(input)) return true;
         }
         return false;
     }
 
     @Override
-    public boolean charTyped(char chr, int modifiers) {
+    public boolean charTyped(CharInput input) {
         for (AttributeEntryWidget entry : entries) {
-            if (entry.charTyped(chr, modifiers)) return true;
+            if (entry.charTyped(input)) return true;
         }
         return false;
     }
@@ -68,14 +71,14 @@ public class AttributeListWidget extends ClickableWidget {
     }
 
     @Override
-    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+    public boolean mouseClicked(Click click, boolean doubled) {
         int top = getY();
         int bottom = getY() + getHeight();
 
         for (AttributeEntryWidget entry : entries) {
             if (entry.getY() + entryHeight < top || entry.getY() > bottom) continue;
 
-            if (entry.mouseClicked(mouseX, mouseY, button)) return true;
+            if (entry.mouseClicked(click, doubled)) return true;
         }
 
         return false;
