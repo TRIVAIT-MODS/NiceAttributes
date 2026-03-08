@@ -28,5 +28,8 @@
   "attribute.desc.player.submerged_mining_speed": "Меняет скорость добычи блоков, когда игрок находится под водой",
   "attribute.desc.player.sweeping_damage_ratio": "Меняет коэффициент разящего удара (когда атака задевает нескольких мобов)",
 
-  "na.key": "Открыть меню атрибутов"
+  "na.key": "Открыть меню атрибутов",
+  "na.gui.mode": "Режим: ",
+  "na.gui.onlyYou": "Только Вы",
+  "na.gui.allPlayers": "Все игроки"
 }
