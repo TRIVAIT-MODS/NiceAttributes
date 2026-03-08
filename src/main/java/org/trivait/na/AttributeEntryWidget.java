@@ -81,7 +81,7 @@ public class AttributeEntryWidget extends ClickableWidget {
                 attribute.isChanged() ? attribute.getName().copy().setStyle(Style.EMPTY.withItalic(true)) : attribute.getName(),
                 getX() + 5,
                 getY() + 6,
-                attribute.isChanged() ? Color.YELLOW.getRGB() : 0xFFFFFF,
+                attribute.isChanged() ? Color.YELLOW.getRGB() : -1,
                 true
         );
         context.drawText(

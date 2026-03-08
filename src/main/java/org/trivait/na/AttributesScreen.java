@@ -68,7 +68,7 @@ public class AttributesScreen extends Screen {
 
     @Override
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
-        renderBackground(context, mouseX, mouseY, delta);
+        renderDarkening(context, 0, 0, width, height);
         super.render(context, mouseX, mouseY, delta);
 
         context.drawHorizontalLine(0, width, 39, 0xFF404040);
