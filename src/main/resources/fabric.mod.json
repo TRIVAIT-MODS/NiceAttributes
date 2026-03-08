@@ -3,13 +3,13 @@
 	"id": "na",
 	"version": "${version}",
 	"name": "NiceAttributes",
-	"description": "",
+	"description": "This mod adds GUI to attributes",
 	"authors": [
 		"TRIVAIT"
 	],
 	"contact": {
 		"homepage": "https://modrinth.com/user/Trivait",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/TRIVAIT-MODS/NiceAttributes"
 	},
 	"license": "MIT",
 	"icon": "assets/na/icon.png",

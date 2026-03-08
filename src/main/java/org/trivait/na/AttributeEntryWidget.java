@@ -38,7 +38,6 @@ public class AttributeEntryWidget extends ClickableWidget {
         this.reload = ButtonWidget.builder(
                 Text.literal("🔄"),
                 b -> {
-                    this.attribute.setChanged(false);
                     this.textFieldWidget.setText("" + this.attribute.getDefaultValue());
                     writeCommand(attribute, attribute.getDefaultValue());
                 }
@@ -47,7 +46,6 @@ public class AttributeEntryWidget extends ClickableWidget {
         this.save = ButtonWidget.builder(
                 Text.literal("💾"),
                 b -> {
-                    this.attribute.setChanged(false);
                     writeCommand(attribute, Double.parseDouble(this.textFieldWidget.getText()));
                 }
         ).dimensions(x + width - 35, y + 20, 30, 15).build();
@@ -77,6 +75,12 @@ public class AttributeEntryWidget extends ClickableWidget {
             context.drawHorizontalLine(this.getX()-1, this.getX()+this.getWidth()+1, this.getY()+HEIGHT+1, -1);
             context.drawVerticalLine(this.getX()-1, this.getY()-1, this.getY()+HEIGHT+1, -1);
             context.drawVerticalLine(this.getX()+this.getWidth()+1, this.getY()-1, this.getY()+HEIGHT+1, -1);
+        }
+
+        if (Double.parseDouble(textFieldWidget.getText()) != getAttributeValue(this.attribute.getAttribute())) {
+            this.attribute.setChanged(true);
+        } else {
+            this.attribute.setChanged(false);
         }
 
         context.drawText(
@@ -130,7 +134,6 @@ public class AttributeEntryWidget extends ClickableWidget {
     @Override
     public boolean keyPressed(KeyInput input) {
         if (textFieldWidget.isFocused()) {
-            this.attribute.setChanged(true);
             return textFieldWidget.keyPressed(input);
         }
         return false;
